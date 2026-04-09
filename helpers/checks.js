@@ -1,8 +1,3 @@
-/**
- * Checks reutilizables para los contratos del Optimizador de Envíos.
- * Se usan con Object.assign o spread dentro de check().
- */
-
 // Valida la estructura de una recomendación de envío
 export function recommendationChecks(prefix) {
   return {
