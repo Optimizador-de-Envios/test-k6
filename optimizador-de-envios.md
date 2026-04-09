@@ -1,17 +1,11 @@
-Tests de Performance y Carga — Optimizador de Envíos
+# Tests de Performance y Carga — Optimizador de Envíos
 
 URL1: http://localhost:8080/api/v1/pedido
 URL2: http://localhost:8081/api/users
 API Docs: README de servicios
 
-<!-- 
-  Archivo de definición de casos de test para el agente K6 Standalone.
+## Archivo de definición de casos de test para el agente K6 Standalone.
   
-  Nota para este proyecto:
-  - Se usan dos servicios en el mismo documento: shipment-service y user-service.
-  - Para evitar ambigüedad, las API URL de cada caso se dejan referenciadas con URL1 y URL2.
-  - Hallazgo funcional: POST /api/v1/pedido actualmente no requiere token, aunque según PRD debería requerir autenticación.
--->
 
 
 Caso 1
@@ -33,7 +27,7 @@ Response JSON:
 Headers:
 	•	Content-Type: application/json
 Test Type: LOAD
-Status: NOT_IMPLEMENTED
+Status: IMPLEMENTED
 Notas: Caso derivado de TC-HU08-07. Usuarios de prueba precreados por seed. Alternar entre usuarios válidos si el script lo soporta. Umbral esperado: p95 < 1000 ms, http_req_failed < 1%, checks > 95%.
 
 Caso 2
@@ -66,7 +60,7 @@ Response JSON:
 Headers:
 	•	Content-Type: application/json
 Test Type: SMOKE
-Status: NOT_IMPLEMENTED
+Status: IMPLEMENTED
 Notas: Caso derivado de TC-HU01-10. Actualmente este endpoint responde sin token. Validar estabilidad básica, estructura de recommendation y alternatives, y presencia de campos providerName, cost, currency y estimatedDays. Umbral esperado: http_req_failed < 1%, checks > 95%.
 
 Caso 3
@@ -99,7 +93,7 @@ Response JSON:
 Headers:
 	•	Content-Type: application/json
 Test Type: LOAD
-Status: NOT_IMPLEMENTED
+Status: IMPLEMENTED
 Notas: Caso derivado de TC-HU03-06. Ejecutar carga concurrente sobre el cálculo de recomendación. Si el agente lo soporta, alternar payloads con prioridad COST y TIME. Validar que no haya respuestas vacías, malformadas ni errores 5xx sostenidos. Umbral esperado: p95 < 1200 ms, http_req_failed < 1%, checks > 95%.
 
 Caso 4
@@ -143,7 +137,7 @@ Headers:
 	•	Authorization: Bearer {token}
 Auth: Requiere JWT obtenido desde URL2/login
 Test Type: LOAD
-Status: NOT_IMPLEMENTED
+Status: IMPLEMENTED
 Notas: Caso derivado de TC-HU05-05. Idealmente ejecutar login y cotización previa para obtener un confirmationToken real. Si el agente no soporta dependencia entre casos, usar seed o fixture controlado. Validar presencia de id, confirmationToken, selectedOption y createdAt. Umbral esperado: p95 < 1500 ms, http_req_failed < 1%, checks > 95%.
 
 Caso 5
@@ -160,7 +154,7 @@ Headers:
 	•	Authorization: Bearer {token}
 Auth: Requiere JWT obtenido desde URL2/login
 Test Type: LOAD
-Status: NOT_IMPLEMENTED
+Status: IMPLEMENTED
 Notas: Caso derivado de TC-HU09-04. Requiere usuarios semilla con pedidos existentes o preparación previa del dataset. Validar que la respuesta sea un array y que cada elemento tenga la estructura mínima esperada. Umbral esperado: p95 < 800 ms, http_req_failed < 1%, checks > 95%.
 
 ⸻
