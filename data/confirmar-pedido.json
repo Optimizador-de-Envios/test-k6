@@ -1,0 +1,24 @@
+{
+    "confirmationToken": "{{confirmationToken}}",
+    "order": {
+        "origin": {
+            "name": "Tunja, BY, Colombia",
+            "lat": 5.53528,
+            "lng": -73.36778
+        },
+        "destination": {
+            "name": "Bogota, DC, Colombia",
+            "lat": 4.635456,
+            "lng": -74.08768
+        },
+        "weight": 10,
+        "weightUnit": "KILOGRAMS",
+        "priority": "COST"
+    },
+    "selectedOption": {
+        "providerName": "Local",
+        "cost": 30386.59,
+        "currency": "COP",
+        "estimatedDays": 1
+    }
+}
